@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="PasskeyApi/PasskeyApi.csproj" />
+  <Project Path="PasskeyDb/PasskeyDb.csproj" />
+  <Project Path="PasskeyWeb/PasskeyWeb.esproj">
+    <BuildDependency Project="PasskeyApi/PasskeyApi.csproj" />
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>

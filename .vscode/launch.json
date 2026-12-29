@@ -1,0 +1,48 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PasskeyApi",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "rebuild-all",
+      "program": "${workspaceFolder}/PasskeyApi/bin/Debug/net10.0/PasskeyApi.dll",
+      "args": [],
+      "cwd": "${workspaceFolder}/PasskeyApi",
+      "stopAtEntry": false,
+      "console": "integratedTerminal",
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      }
+    },
+    {
+      "name": "PasskeyWeb",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/PasskeyWeb/app.js",
+      "cwd": "${workspaceFolder}/PasskeyWeb",
+      "console": "integratedTerminal",
+      "skipFiles": [
+        "<node_internals>/**"
+      ]
+    },
+    {
+      "name": "Browser",
+      "type": "msedge",
+      "request": "launch",
+      "url": "https://web.passkey.io:9443",
+      "webRoot": "${workspaceFolder}/PasskeyWeb/public"
+    }
+  ],
+  "compounds": [
+    {
+      "name": "🚀 Full Stack",
+      "configurations": [
+        "PasskeyApi",
+        "PasskeyWeb",
+        "Browser"
+      ],
+      "stopAll": true
+    }
+  ]
+}

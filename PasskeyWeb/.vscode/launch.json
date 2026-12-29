@@ -1,0 +1,12 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "PasskeyWeb",
+      "type": "edge",
+      "request": "launch",
+      "url": "https://web.passkey.io:9443",
+      "webRoot": "${workspaceFolder}"
+    }
+  ]
+}

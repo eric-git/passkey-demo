@@ -1,0 +1,17 @@
+[
+  {
+    "Name": "web & api",
+    "Projects": [
+      {
+        "Path": "PasskeyApi\\PasskeyApi.csproj",
+        "Action": "Start",
+        "DebugTarget": "PasskeyApi"
+      },
+      {
+        "Path": "PasskeyWeb\\PasskeyWeb.esproj",
+        "Action": "Start",
+        "DebugTarget": "PasskeyWeb"
+      }
+    ]
+  }
+]

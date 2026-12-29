@@ -1,0 +1,32 @@
+{
+  "dotnet.defaultSolution": "FidoSample.slnx",
+  "cSpell.words": [
+    "accessibilities",
+    "apdisk",
+    "ASPNETCORE",
+    "datareader",
+    "datawriter",
+    "datetimeoffset",
+    "donotpresent",
+    "ehthumbs",
+    "esktop",
+    "esproj",
+    "fseventsd",
+    "Hsts",
+    "Initialise",
+    "ipascalcase",
+    "javascripts",
+    "msix",
+    "nvarchar",
+    "pascalcase",
+    "ROLEMEMBER",
+    "simplewebauthn",
+    "slnx",
+    "SSMS",
+    "stackdump",
+    "timemachine",
+    "tpascalcase",
+    "varbinary",
+    "Yubi"
+  ]
+}
