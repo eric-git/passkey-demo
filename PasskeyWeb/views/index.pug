@@ -1,0 +1,55 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport", content="width=device-width,initial-scale=1")
+    title Passkey Demo
+    link(rel="icon", type="image/x-icon", href="/favicon.ico")
+    link(rel="stylesheet", href="/stylesheets/style.css")
+  body
+    main.card
+      section#login
+        h1 Welcome back
+        p Sign in with your password or passkey.
+
+        form#loginForm
+          input#username(
+            autocomplete="username"
+            placeholder="Username"
+            required
+            value="passkey-demo-user"
+          )
+
+          input#password(
+            type="password"
+            autocomplete="current-password"
+            placeholder="Password"
+            required
+          )
+
+          button Sign in
+
+        button#passkeyLogin.secondary Sign in with passkey
+
+      section#dashboard.hidden
+        span.badge Signed in
+        h1 Dashboard
+        p#greeting
+
+        h3 Registered passkeys
+        #keys
+
+        button#enrol.secondary Add another passkey
+        button#logout Sign out
+
+      section#prompt.hidden
+        h1 Create a passkey?
+        p No passkey registered. Would you like to create one?
+
+        button#create Yes, create passkey
+        button#skip.secondary Not now
+
+      p#message.error(role="status", aria-live="polite")
+
+    script(src="/vendor/bundle/index.umd.min.js")
+    script(src="/javascripts/app.js")

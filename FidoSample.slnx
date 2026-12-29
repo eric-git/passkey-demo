@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="README.md" />
+  </Folder>
+  <Project Path="PasskeyApi/PasskeyApi.csproj" />
+  <Project Path="PasskeyDb/PasskeyDb.csproj" />
+  <Project Path="PasskeyWeb/PasskeyWeb.esproj">
+    <BuildDependency Project="PasskeyApi/PasskeyApi.csproj" />
+    <Build />
+    <Deploy />
+  </Project>
+</Solution>

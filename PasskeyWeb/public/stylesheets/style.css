@@ -1,0 +1,113 @@
+:root {
+  font-family: system-ui, Arial;
+  background: #f2f5fa;
+  color: #1a2940;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+}
+
+.card {
+  width: min(460px, calc(100% - 48px));
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  box-shadow: 0 14px 45px #14213d1a;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+p {
+  color: #607087;
+  line-height: 1.5;
+}
+
+input,
+button {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  margin: 7px 0;
+  border-radius: 9px;
+  font: inherit;
+}
+
+input {
+  border: 1px solid #c9d3e0;
+}
+
+button {
+  border: 0;
+  background: #2459dc;
+  color: white;
+  cursor: pointer;
+  font-weight: 650;
+}
+
+button.secondary {
+  background: #eaf0fc;
+  color: #2459dc;
+}
+
+button.danger {
+  background: #fff0ef;
+  color: #b42318;
+  width: auto;
+  padding: 9px 12px;
+}
+
+button:disabled {
+  opacity: 0.5;
+}
+
+.error {
+  color: #b42318;
+  min-height: 24px;
+}
+
+.hidden {
+  display: none;
+}
+
+.badge {
+  display: inline-block;
+  background: #eaf6ee;
+  color: #217444;
+  border-radius: 100px;
+  padding: 6px 12px;
+  font-size: 13px;
+}
+
+.key {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin: 8px 0;
+}
+
+.key span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.key button {
+  width: auto;
+  padding: 10px 14px;
+  white-space: nowrap;
+}
+
+.key .secondary {
+  background: #e8eefc;
+  color: #2459dc;
+}

@@ -1,0 +1,39 @@
+{
+  "name": "passkey-demo-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A demo project for Passkey implementation.",
+  "author": {
+    "name": "Eric Wu",
+    "email": "wu_yuqing@hotmail.com",
+    "url": "https://github.com/eric-git"
+  },
+  "scripts": {
+    "start": "node app.js",
+    "lint": "eslint . --fix"
+  },
+  "dependencies": {
+    "@simplewebauthn/browser": "latest",
+    "express": "latest",
+    "pug": "latest"
+  },
+  "devDependencies": {
+    "eslint": "latest"
+  },
+  "engines": {
+    "node": ">=26",
+    "npm": ">=12"
+  },
+  "license": "MIT",
+  "keywords": [
+    "Passkey",
+    "Demo",
+    "Dotnet",
+    "Express"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eric-git/passkey-demo.git"
+  }
+}
