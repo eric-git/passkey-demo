@@ -1,5 +1,5 @@
 const { startRegistration, startAuthentication } = SimpleWebAuthnBrowser;
-const api = "http://localhost:5000";
+const { apiBaseUrl } = window.appConfig;
 const $ = (id) => document.getElementById(id);
 
 // --------------------------------------------------
@@ -25,7 +25,7 @@ async function run(fn) {
 // API helper
 // --------------------------------------------------
 async function request(route, body, method) {
-  const res = await fetch(api + route, {
+  const res = await fetch(apiBaseUrl + route, {
     method: method || (body === undefined ? "GET" : "POST"),
     credentials: "include",
     headers: {

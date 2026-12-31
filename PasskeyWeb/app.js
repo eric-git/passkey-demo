@@ -1,5 +1,8 @@
 import express from "express";
+import fs from "node:fs";
+import https from "node:https";
 import path from "node:path";
+import config from "config";
 
 const app = express();
 
@@ -20,7 +23,18 @@ app.use(express.static(path.join(process.cwd(), "public")));
 
 // Routes
 app.get("/", (req, res) => {
-  res.render("index");
+  res.render("index", {
+    defaultUser: config.get("DefaultUser"),
+    apiBaseUrl: config.get("ApiBaseUrl"),
+  });
 });
 
-app.listen(3000, "localhost", () => console.log("http://localhost:3000"));
+const tlsOptions = {
+  key: fs.readFileSync(path.join(process.cwd(), config.get("Ssl").KeyPath)),
+  cert: fs.readFileSync(path.join(process.cwd(), config.get("Ssl").Path)),
+};
+const url = new URL(config.get("Url"));
+const PORT = Number(url.port || (url.protocol === "https:" ? 443 : 80));
+https.createServer(tlsOptions, app).listen(PORT, () => {
+  console.log(url.href);
+});

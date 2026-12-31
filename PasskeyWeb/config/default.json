@@ -1,0 +1,12 @@
+{
+  "Url": "https://web.passkey.io:9443",
+  "ApiBaseUrl": "https://api.passkey.io:8443",
+  "DefaultUser": {
+    "Username": "passkey-demo-user",
+    "Password": "Demo@1234!"
+  },
+  "Ssl": {
+    "Path": "../certs/passkey.io.pem",
+    "KeyPath": "../certs/passkey.io-key.pem"
+  }
+}

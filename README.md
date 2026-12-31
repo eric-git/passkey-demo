@@ -92,6 +92,14 @@ If the EF CLI is missing, install it with `dotnet tool install --global dotnet-e
 
 Do not mix unrelated old migrations into this project, and do not delete migrations already applied to a shared database.
 
+## SSL
+
+Run the following command from `certs`, if SSL certificate needs to be replaced:
+
+```shell
+openssl req -x509 -newkey rsa:2048 -sha256 -nodes -days 365 -keyout passkey.io-key.pem -out passkey.io.pem -subj "/CN=*.passkey.io" -addext "subjectAltName=DNS:*.passkey.io,DNS:passkey.io" -addext "basicConstraints=critical,CA:FALSE" -addext "extendedKeyUsage=serverAuth"
+```
+
 ## Run the application
 
 ### API
@@ -111,7 +119,7 @@ npm install
 npm start
 ```
 
-Open <http://localhost:3000>.
+Open <https://web.passkey.io:9443>.
 
 Demo credentials, if unchanged in your local seed configuration:
 

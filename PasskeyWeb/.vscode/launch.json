@@ -5,7 +5,7 @@
       "name": "PasskeyWeb",
       "type": "edge",
       "request": "launch",
-      "url": "http://localhost:3000",
+      "url": "https://web.passkey.io:9443",
       "webRoot": "${workspaceFolder}"
     }
   ]
