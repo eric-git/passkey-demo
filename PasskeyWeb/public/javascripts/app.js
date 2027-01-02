@@ -1,5 +1,34 @@
 const { apiBaseUrl } = window.appConfig;
+
 const $ = (id) => document.getElementById(id);
+
+// --------------------------------------------------
+// Error handling
+// --------------------------------------------------
+const webAuthnErrors = {
+  NotAllowedError: "Passkey operation cancelled, timed out, or denied.",
+  AbortError: "Passkey operation aborted.",
+  InvalidStateError: "This passkey may already be registered.",
+  SecurityError: "Passkey security validation failed.",
+  NotSupportedError: "Passkey operation is not supported.",
+  ConstraintError: "Authenticator does not meet the requirements.",
+  EncodingError: "Invalid passkey data encoding.",
+  UnknownError: "An unknown authenticator error occurred.",
+  TypeError: "Invalid passkey options or arguments.",
+};
+
+function getErrorMessage(error) {
+  const name = error?.name || "Error";
+  const message = error?.message || String(error);
+
+  const description = webAuthnErrors[name];
+
+  if (description) {
+    return `${description}\n\n${name}: ${message}`;
+  }
+
+  return `${name}: ${message}`;
+}
 
 // --------------------------------------------------
 // UI helpers
@@ -11,12 +40,20 @@ const show = (id) => {
 
   $("message").textContent = "";
 };
+
 async function run(fn) {
   try {
+    $("message").textContent = "";
     await fn();
-  } catch (e) {
-    console.error(e);
-    $("message").textContent = e.message || String(e);
+  } catch (error) {
+    console.error("Operation failed:", {
+      name: error?.name,
+      code: error?.code,
+      message: error?.message,
+      error,
+    });
+
+    $("message").textContent = getErrorMessage(error);
   }
 }
 
@@ -36,8 +73,10 @@ async function request(route, body, method) {
           body: JSON.stringify(body),
         }),
   });
+
   const text = await res.text();
   let data = null;
+
   if (text) {
     try {
       data = JSON.parse(text);
@@ -47,6 +86,7 @@ async function request(route, body, method) {
       }
     }
   }
+
   if (!res.ok) {
     throw new Error(
       data?.error ||
@@ -55,6 +95,7 @@ async function request(route, body, method) {
           : `Request failed (${res.status})`),
     );
   }
+
   return data;
 }
 
@@ -64,24 +105,28 @@ async function request(route, body, method) {
 async function dashboard(promptForPasskey = true) {
   const me = await request("/api/me");
   const keys = await request("/api/passkeys");
+
   $("greeting").textContent = `Hello, ${me.username}!`;
+
   const container = $("keys");
   container.replaceChildren();
+
   if (keys.length) {
     $("enrol").textContent = "Add another passkey";
   } else {
     const p = document.createElement("p");
     p.textContent = "No passkeys registered.";
     container.append(p);
+
     $("enrol").textContent = "Add a passkey";
   }
+
   keys.forEach((key, i) => {
     const row = document.createElement("div");
     row.className = "key";
 
     // Display name
     const label = document.createElement("span");
-
     label.textContent = key.name || `Passkey ${i + 1}`;
 
     // Rename button
@@ -89,24 +134,28 @@ async function dashboard(promptForPasskey = true) {
     rename.type = "button";
     rename.className = "secondary";
     rename.textContent = "Rename";
+
     rename.addEventListener("click", () =>
       run(async () => {
         const name = window.prompt(
           "Enter a name for this passkey:",
           key.name || "",
         );
+
         if (name === null) return;
+
         const trimmed = name.trim();
+
         if (!trimmed || trimmed.length > 100) {
           throw new Error("Name must contain 1-100 characters");
         }
+
         await request(
           "/api/passkeys/" + encodeURIComponent(key.id) + "/name",
-          {
-            name: trimmed,
-          },
+          { name: trimmed },
           "PUT",
         );
+
         await dashboard(false);
       }),
     );
@@ -116,22 +165,27 @@ async function dashboard(promptForPasskey = true) {
     remove.type = "button";
     remove.className = "danger";
     remove.textContent = "Remove";
+
     remove.addEventListener("click", () =>
       run(async () => {
         if (!window.confirm(`Remove ${label.textContent}?`)) {
           return;
         }
+
         await request(
           "/api/passkeys/" + encodeURIComponent(key.id),
           undefined,
           "DELETE",
         );
+
         await dashboard(false);
       }),
     );
+
     row.append(label, rename, remove);
     container.append(row);
   });
+
   show(promptForPasskey && !keys.length ? "prompt" : "dashboard");
 }
 
@@ -140,11 +194,13 @@ async function dashboard(promptForPasskey = true) {
 // --------------------------------------------------
 $("loginForm").addEventListener("submit", (e) => {
   e.preventDefault();
+
   run(async () => {
     await request("/api/login", {
       username: $("username").value,
       password: $("password").value,
     });
+
     await dashboard();
   });
 });
@@ -154,11 +210,22 @@ $("loginForm").addEventListener("submit", (e) => {
 // --------------------------------------------------
 $("passkeyLogin").addEventListener("click", () =>
   run(async () => {
+    // Step 1: Get authentication options
     const options = await request("/api/passkeys/login/options", {});
+
+    // Step 2: Authenticate using native WebAuthn
     const credential = await navigator.credentials.get({
-      publicKey: PublicKeyCredential.parseRequestOptionsFromJSON(options)
+      publicKey: PublicKeyCredential.parseRequestOptionsFromJSON(options),
     });
+
+    if (!credential) {
+      throw new Error("No passkey credential was returned.");
+    }
+
+    // Step 3: Verify authentication
     await request("/api/passkeys/login/verify", credential.toJSON());
+
+    // Step 4: Show dashboard
     await dashboard(false);
   }),
 );
@@ -170,10 +237,14 @@ async function enrol() {
   // Step 1: Get registration options
   const options = await request("/api/passkeys/register/options", {});
 
-  // Step 2: Create passkey using browser/authenticator
+  // Step 2: Create passkey using native WebAuthn
   const credential = await navigator.credentials.create({
-    publicKey: PublicKeyCredential.parseCreationOptionsFromJSON(options)
+    publicKey: PublicKeyCredential.parseCreationOptionsFromJSON(options),
   });
+
+  if (!credential) {
+    throw new Error("No passkey credential was created.");
+  }
 
   // Step 3: Verify and save passkey
   const result = await request(
@@ -193,10 +264,13 @@ async function enrol() {
       "• YubiKey USB",
     "",
   );
+
   if (name === null || !name.trim()) {
     return;
   }
+
   const trimmed = name.trim();
+
   if (trimmed.length > 100) {
     throw new Error("Name must contain 1-100 characters");
   }
@@ -204,9 +278,7 @@ async function enrol() {
   // Step 6: Update passkey display name
   await request(
     "/api/passkeys/" + encodeURIComponent(result.id) + "/name",
-    {
-      name: trimmed,
-    },
+    { name: trimmed },
     "PUT",
   );
 

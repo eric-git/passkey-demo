@@ -5,7 +5,7 @@
       "name": "PasskeyApi",
       "type": "coreclr",
       "request": "launch",
-      "preLaunchTask": "rebuild-all",
+      "preLaunchTask": "Build API",
       "program": "${workspaceFolder}/PasskeyApi/bin/Debug/net10.0/PasskeyApi.dll",
       "args": [],
       "cwd": "${workspaceFolder}/PasskeyApi",
@@ -24,23 +24,20 @@
       "console": "integratedTerminal",
       "skipFiles": [
         "<node_internals>/**"
-      ]
-    },
-    {
-      "name": "Browser",
-      "type": "msedge",
-      "request": "launch",
-      "url": "https://web.passkey.io:9443",
-      "webRoot": "${workspaceFolder}/PasskeyWeb/public"
+      ],
+      "serverReadyAction": {
+        "action": "openExternally",
+        "pattern": ".*(https://web\\.passkey\\.io:9443).*",
+        "uriFormat": "%s"
+      }
     }
   ],
   "compounds": [
     {
-      "name": "🚀 Full Stack",
+      "name": "🚀Full Stack",
       "configurations": [
         "PasskeyApi",
-        "PasskeyWeb",
-        "Browser"
+        "PasskeyWeb"
       ],
       "stopAll": true
     }

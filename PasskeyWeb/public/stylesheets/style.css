@@ -186,6 +186,10 @@ button:disabled {
   margin-bottom: 14px;
 }
 
+#message {
+  white-space: pre-line;
+}
+
 .key {
   display: flex;
   align-items: center;

@@ -2,13 +2,19 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "rebuild-all",
+      "label": "Build API",
       "type": "shell",
       "command": "dotnet clean && dotnet build",
       "options": {
         "cwd": "${workspaceFolder}/PasskeyApi"
       },
-      "problemMatcher": "$msCompile"
+      "problemMatcher": "$msCompile",
+      "presentation": {
+        "reveal": "silent",
+        "panel": "shared",
+        "showReuseMessage": false,
+        "close": true
+      }
     }
   ]
 }
